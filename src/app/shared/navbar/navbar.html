@@ -11,7 +11,7 @@
       }
       <div class="mobile-account">
         <a class="button button--outline" routerLink="/login">Login</a>
-        <button class="button" type="button" (click)="openRegistration()">Register</button>
+        <a class="button" routerLink="/register">Register</a>
       </div>
     </nav>
 
@@ -25,9 +25,7 @@
         <app-icon name="search" />
       </button>
       <a class="text-link desktop-account" routerLink="/login">Login</a>
-      <button class="button desktop-account" type="button" (click)="openRegistration()">
-        Register
-      </button>
+      <a class="button desktop-account" routerLink="/register">Register</a>
       <button
         #menuToggle
         class="icon-button menu-toggle"

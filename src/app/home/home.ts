@@ -10,6 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AuctionCard } from '../shared/auction-card/auction-card';
 import { Auction, AuctionEntry, Lot, auctionStatus } from '../shared/auction-card/auction-entry';
 import { Footer } from '../shared/footer/footer';
@@ -18,15 +19,11 @@ import { Navbar } from '../shared/navbar/navbar';
 import { categories, createAuctions, lots } from './catalog';
 
 type CatalogView = { kind: 'catalog'; title: string; entries: AuctionEntry[]; search: boolean };
-type Overlay =
-  | CatalogView
-  | { kind: 'detail'; entry: AuctionEntry }
-  | { kind: 'register' }
-  | { kind: 'consign' };
+type Overlay = CatalogView | { kind: 'detail'; entry: AuctionEntry } | { kind: 'consign' };
 
 @Component({
   selector: 'app-home',
-  imports: [AuctionCard, CurrencyPipe, DatePipe, Footer, Icon, Navbar],
+  imports: [AuctionCard, CurrencyPipe, DatePipe, Footer, Icon, Navbar, RouterLink],
   templateUrl: './home.html',
   styleUrls: ['./hero.scss', './home.scss', './catalog-dialog.scss'],
 })
@@ -68,8 +65,6 @@ export class Home {
         return view.title;
       case 'detail':
         return view.entry.title;
-      case 'register':
-        return 'Register to bid';
       case 'consign':
         return 'Consigning with Priyanshu';
       default:
@@ -119,10 +114,6 @@ export class Home {
 
   protected showEntry(entry: AuctionEntry): void {
     this.open({ kind: 'detail', entry });
-  }
-
-  protected showRegistration(): void {
-    this.open({ kind: 'register' });
   }
 
   protected showConsignment(): void {

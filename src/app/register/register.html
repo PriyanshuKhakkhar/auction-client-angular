@@ -1,0 +1,356 @@
+<header class="register-header">
+  <div class="container">
+    <a class="wordmark" routerLink="/" aria-label="Priyanshu home">
+      <img class="wordmark__logo" src="images/logo.png" alt="" width="48" height="48" />
+      <span class="wordmark__name">Priyanshu</span>
+    </a>
+    <a class="text-link home-link" routerLink="/"> <app-icon name="arrow" /> Back to home </a>
+  </div>
+</header>
+
+<main class="register-main">
+  <picture class="register-art">
+    <source media="(max-width: 760px)" srcset="images/login-gallery-mobile.webp" />
+    <img src="images/login-gallery.webp" alt="" width="1672" height="941" fetchpriority="high" />
+  </picture>
+
+  <div class="register-content">
+    <div class="register-top">
+      <p class="eyebrow">Registration</p>
+      <p>Already registered? <a class="register-link" routerLink="/login">Sign in</a></p>
+    </div>
+
+    @if (complete()) {
+      <section class="register-card" aria-labelledby="register-complete">
+        <h1 #stepHeading id="register-complete" tabindex="-1">Preview complete</h1>
+        <p class="step-intro">Your sample details and selected files were cleared from the form.</p>
+        <a class="button" routerLink="/">Browse auctions <app-icon name="arrow" /></a>
+      </section>
+    } @else {
+      <ol class="register-progress" aria-label="Registration progress">
+        @for (item of steps(); track item.key; let i = $index) {
+          <li [class.is-complete]="i < current()">
+            <button
+              type="button"
+              [disabled]="i >= current()"
+              [attr.aria-current]="i === current() ? 'step' : null"
+              (click)="goTo(item.key)"
+            >
+              <span class="step-number">{{ i + 1 }}</span>
+              <span>{{ item.label }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+
+      <form
+        #registration
+        class="register-card"
+        method="post"
+        autocomplete="off"
+        aria-labelledby="register-title"
+        aria-describedby="register-preview"
+        (submit)="advance($event, registration)"
+      >
+        <h1 #stepHeading id="register-title" tabindex="-1">{{ steps()[current()].title }}</h1>
+        <p class="register-preview" id="register-preview">
+          Registration preview. Use sample details and files only. Entries stay on this page.
+        </p>
+
+        <fieldset
+          aria-label="Account details"
+          [hidden]="step() !== 'account'"
+          [disabled]="step() !== 'account'"
+        >
+          <div class="field">
+            <label for="register-role">I want to</label>
+            <select id="register-role" #accountRole (change)="role.set(accountRole.value)">
+              <option value="buyer">Bid on auctions</option>
+              <option value="seller">Sell at auction</option>
+              <option value="both">Bid and sell</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="register-entity">Account type</label>
+            <select
+              id="register-entity"
+              #entity
+              (change)="business.set(entity.value === 'business')"
+            >
+              <option value="individual">Individual</option>
+              <option value="business">Business</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="register-name">Full legal name</label>
+            <input id="register-name" type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="register-email">Email address</label>
+            <input id="register-email" type="email" maxlength="254" required />
+          </div>
+          <div class="field">
+            <label for="register-phone">Phone number</label>
+            <input id="register-phone" type="tel" maxlength="30" required />
+          </div>
+          <div class="field">
+            <label for="register-password">Password</label>
+            <div class="password-field">
+              <input
+                id="register-password"
+                [type]="showPassword() ? 'text' : 'password'"
+                autocomplete="new-password"
+                minlength="10"
+                aria-describedby="register-password-hint"
+                (input)="passwordConfirmation.setCustomValidity('')"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                aria-controls="register-password register-confirm-password"
+                [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
+                (click)="showPassword.update((visible) => !visible)"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+            <small id="register-password-hint">Use at least 10 characters.</small>
+          </div>
+          <div class="field">
+            <label for="register-confirm-password">Confirm password</label>
+            <input
+              #passwordConfirmation
+              id="register-confirm-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="new-password"
+              (input)="passwordConfirmation.setCustomValidity('')"
+              required
+            />
+          </div>
+        </fieldset>
+
+        <fieldset
+          aria-label="Personal and address details"
+          [hidden]="step() !== 'profile'"
+          [disabled]="step() !== 'profile'"
+        >
+          <div class="field">
+            <label for="register-birth-date">Date of birth</label>
+            <input id="register-birth-date" type="date" [max]="today" required />
+          </div>
+          <div class="field">
+            <label for="register-country">Country or territory</label>
+            <input id="register-country" type="text" maxlength="100" required />
+          </div>
+          <div class="field field--wide">
+            <label for="register-street">Street address</label>
+            <input id="register-street" type="text" maxlength="160" required />
+          </div>
+          <div class="field field--wide">
+            <label for="register-address-extra">Apartment or suite <span>(optional)</span></label>
+            <input id="register-address-extra" type="text" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="register-city">City</label>
+            <input id="register-city" type="text" maxlength="100" required />
+          </div>
+          <div class="field">
+            <label for="register-region">State or province <span>(optional)</span></label>
+            <input id="register-region" type="text" maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="register-postal">Postal or PIN code <span>(if applicable)</span></label>
+            <input id="register-postal" type="text" maxlength="20" />
+          </div>
+          @if (business()) {
+            <div class="field field--wide">
+              <label for="register-company">Legal company name</label>
+              <input id="register-company" type="text" maxlength="160" required />
+            </div>
+            <div class="field">
+              <label for="register-company-id">Company registration number</label>
+              <input id="register-company-id" type="text" maxlength="40" required />
+            </div>
+          }
+          @if (business() || seller()) {
+            <div class="field">
+              <label for="register-tax-id">Tax identification number (e.g. PAN)</label>
+              <input id="register-tax-id" type="text" maxlength="40" required />
+            </div>
+          }
+        </fieldset>
+
+        <fieldset
+          aria-label="Identity verification (KYC)"
+          [hidden]="step() !== 'identity'"
+          [disabled]="step() !== 'identity'"
+        >
+          <div class="field">
+            <label for="register-document-type">Government-issued ID type</label>
+            <select
+              id="register-document-type"
+              #idType
+              (change)="changeDocumentType(idType.value, registration)"
+              required
+            >
+              <option value="" disabled selected>Select a document</option>
+              <option>Passport</option>
+              <option>National identity card</option>
+              <option>Driver’s licence</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="register-document-number">Document number</label>
+            <input
+              id="register-document-number"
+              type="text"
+              minlength="5"
+              maxlength="40"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="register-issuer">Issuing country or territory</label>
+            <input id="register-issuer" type="text" maxlength="100" required />
+          </div>
+          <div class="field">
+            <label for="register-expiry">Expiry date <span>(if printed)</span></label>
+            <input id="register-expiry" type="date" [min]="today" />
+          </div>
+          <p class="field--wide file-hint" id="register-file-hint">
+            Choose sample PDF, JPG or PNG files up to 5 MB each.
+          </p>
+          <div class="field field--wide">
+            <label for="register-id-front">ID front or passport photo page</label>
+            <input
+              #idFront
+              id="register-id-front"
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              aria-describedby="register-file-hint"
+              (change)="checkDocument(idFront)"
+              required
+            />
+          </div>
+          @if (documentType() && documentType() !== 'Passport') {
+            <div class="field field--wide">
+              <label for="register-id-back">ID back <span>(if applicable)</span></label>
+              <input
+                #idBack
+                id="register-id-back"
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                aria-describedby="register-file-hint"
+                (change)="checkDocument(idBack)"
+              />
+            </div>
+          }
+          @if (business()) {
+            <div class="field field--wide">
+              <label for="register-business-document">Company registration document</label>
+              <input
+                #businessDocument
+                id="register-business-document"
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                aria-describedby="register-file-hint"
+                (change)="checkDocument(businessDocument)"
+                required
+              />
+            </div>
+          }
+        </fieldset>
+
+        @if (seller()) {
+          <fieldset
+            aria-label="Bank details for seller payouts"
+            [hidden]="step() !== 'payouts'"
+            [disabled]="step() !== 'payouts'"
+          >
+            <p class="field--wide step-intro">
+              Enter the account that would receive your auction proceeds.
+            </p>
+            <div class="field">
+              <label for="register-bank-holder">Account holder name</label>
+              <input id="register-bank-holder" type="text" maxlength="160" required />
+            </div>
+            <div class="field">
+              <label for="register-bank-name">Bank name</label>
+              <input id="register-bank-name" type="text" maxlength="100" required />
+            </div>
+            <div class="field">
+              <label for="register-bank-country">Bank country or territory</label>
+              <input id="register-bank-country" type="text" maxlength="100" required />
+            </div>
+            <div class="field">
+              <label for="register-bank-code">Routing code (e.g. IFSC)</label>
+              <input id="register-bank-code" type="text" maxlength="35" required />
+            </div>
+            <div class="field field--wide">
+              <label for="register-bank-kind">Bank account type</label>
+              <select id="register-bank-kind" required>
+                <option value="" disabled selected>Select account type</option>
+                <option>Savings</option>
+                <option>Current or checking</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="register-bank-number">Account number or IBAN</label>
+              <input
+                id="register-bank-number"
+                type="text"
+                minlength="6"
+                maxlength="40"
+                (input)="bankConfirmation.setCustomValidity('')"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="register-confirm-bank">Confirm account number or IBAN</label>
+              <input
+                #bankConfirmation
+                id="register-confirm-bank"
+                type="text"
+                maxlength="40"
+                (input)="bankConfirmation.setCustomValidity('')"
+                required
+              />
+            </div>
+          </fieldset>
+        }
+
+        @if (step() === 'review') {
+          <dl class="review-summary">
+            @for (item of summary(); track item.label) {
+              <div>
+                <dt>{{ item.label }}</dt>
+                <dd>{{ item.value }}</dd>
+              </div>
+            }
+          </dl>
+          <label class="confirm-preview">
+            <input type="checkbox" required />
+            <span>I used sample details and files for this preview.</span>
+          </label>
+        }
+
+        <div class="register-actions">
+          @if (current() > 0) {
+            <button
+              type="button"
+              class="button button--outline"
+              (click)="goTo(steps()[current() - 1].key)"
+            >
+              Back
+            </button>
+          }
+          <button class="button" type="submit">
+            {{ step() === 'review' ? 'Finish preview' : 'Continue' }} <app-icon name="arrow" />
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</main>

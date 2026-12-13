@@ -10,7 +10,6 @@ import { Icon } from '../icon/icon';
 })
 export class Navbar {
   readonly search = output<void>();
-  readonly register = output<void>();
   protected readonly menuOpen = signal(false);
   private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
 
@@ -26,10 +25,5 @@ export class Navbar {
     if (!this.menuOpen()) return;
     this.menuOpen.set(false);
     this.menuToggle().nativeElement.focus();
-  }
-
-  protected openRegistration(): void {
-    this.closeMenu();
-    this.register.emit();
   }
 }
