@@ -1,6 +1,6 @@
 <a class="button skip-link" href="#main-content">Skip to content</a>
 <div id="home">
-  <app-navbar (search)="showCatalog()" (account)="showAccount($event)" />
+  <app-navbar (search)="showCatalog()" (register)="showRegistration()" />
 </div>
 
 <main id="main-content" tabindex="-1">
@@ -14,7 +14,7 @@
       </p>
       <div class="hero-actions">
         <a href="#auctions" class="button">Explore Auctions <app-icon name="arrow" /></a>
-        <button class="button button--outline" type="button" (click)="showAccount('Register')">
+        <button class="button button--outline" type="button" (click)="showRegistration()">
           Register to Bid
         </button>
       </div>
@@ -212,7 +212,7 @@
   </section>
 </main>
 
-<app-footer (register)="showAccount('Register')" />
+<app-footer (register)="showRegistration()" />
 
 <dialog
   #catalogDialog
@@ -306,7 +306,7 @@
           }
         </div>
       }
-      @case ('account') {
+      @case ('register') {
         <p class="dialog-description">
           Accounts and bidding are coming soon. You can preview the auction catalogs in the
           meantime.

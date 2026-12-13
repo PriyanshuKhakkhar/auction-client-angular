@@ -1,17 +1,16 @@
 import { Component, ElementRef, output, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../icon/icon';
-
-export type AccountAction = 'Login' | 'Register';
 
 @Component({
   selector: 'app-navbar',
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
 export class Navbar {
   readonly search = output<void>();
-  readonly account = output<AccountAction>();
+  readonly register = output<void>();
   protected readonly menuOpen = signal(false);
   private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
 
@@ -29,8 +28,8 @@ export class Navbar {
     this.menuToggle().nativeElement.focus();
   }
 
-  protected openAccount(action: AccountAction): void {
+  protected openRegistration(): void {
     this.closeMenu();
-    this.account.emit(action);
+    this.register.emit();
   }
 }

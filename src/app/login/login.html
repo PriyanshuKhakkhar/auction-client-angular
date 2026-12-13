@@ -1,0 +1,57 @@
+<header class="login-header">
+  <div class="container login-header__inner">
+    <a class="wordmark" routerLink="/" aria-label="Priyanshu home">
+      <img class="wordmark__logo" src="images/logo.png" alt="" width="48" height="48" />
+      <span class="wordmark__name">Priyanshu</span>
+    </a>
+    <a class="text-link login-home" routerLink="/"> <app-icon name="arrow" /> Back to home </a>
+  </div>
+</header>
+
+<main class="login-main">
+  <picture class="login-backdrop">
+    <source media="(max-width: 760px)" srcset="images/login-gallery-mobile.webp" />
+    <img src="images/login-gallery.webp" alt="" width="1672" height="941" fetchpriority="high" />
+  </picture>
+
+  <div class="container login-layout">
+    <section class="login-content" aria-labelledby="login-title">
+      <h1 #heading id="login-title" tabindex="-1">Sign in</h1>
+      <p class="login-notice" id="login-notice" role="status">
+        {{
+          previewComplete()
+            ? 'Preview complete. Account access is coming soon.'
+            : 'Account access is coming soon. You can try this form with sample details.'
+        }}
+      </p>
+
+      <form #loginForm aria-describedby="login-notice" (submit)="previewSignIn($event, loginForm)">
+        <div class="login-field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" autocomplete="username" required />
+        </div>
+        <div class="login-field">
+          <label for="login-password">Password</label>
+          <div class="login-password">
+            <input
+              id="login-password"
+              [type]="passwordVisible() ? 'text' : 'password'"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              class="login-password__toggle"
+              type="button"
+              aria-controls="login-password"
+              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+              (click)="passwordVisible.update((visible) => !visible)"
+            >
+              {{ passwordVisible() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+        <button class="button login-submit" type="submit">Sign in <app-icon name="arrow" /></button>
+      </form>
+    </section>
+  </div>
+</main>

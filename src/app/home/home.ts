@@ -14,14 +14,14 @@ import { AuctionCard } from '../shared/auction-card/auction-card';
 import { Auction, AuctionEntry, Lot, auctionStatus } from '../shared/auction-card/auction-entry';
 import { Footer } from '../shared/footer/footer';
 import { Icon, IconName } from '../shared/icon/icon';
-import { AccountAction, Navbar } from '../shared/navbar/navbar';
+import { Navbar } from '../shared/navbar/navbar';
 import { categories, createAuctions, lots } from './catalog';
 
 type CatalogView = { kind: 'catalog'; title: string; entries: AuctionEntry[]; search: boolean };
 type Overlay =
   | CatalogView
   | { kind: 'detail'; entry: AuctionEntry }
-  | { kind: 'account'; action: AccountAction }
+  | { kind: 'register' }
   | { kind: 'consign' };
 
 @Component({
@@ -68,8 +68,8 @@ export class Home {
         return view.title;
       case 'detail':
         return view.entry.title;
-      case 'account':
-        return view.action === 'Register' ? 'Register to bid' : 'Login';
+      case 'register':
+        return 'Register to bid';
       case 'consign':
         return 'Consigning with Priyanshu';
       default:
@@ -121,8 +121,8 @@ export class Home {
     this.open({ kind: 'detail', entry });
   }
 
-  protected showAccount(action: AccountAction): void {
-    this.open({ kind: 'account', action });
+  protected showRegistration(): void {
+    this.open({ kind: 'register' });
   }
 
   protected showConsignment(): void {

@@ -19,15 +19,15 @@ nav,
 nav {
   gap: clamp(16px, 2vw, 32px);
 }
-nav a {
+nav > a {
   padding-block: 12px;
   white-space: nowrap;
   font-size: 0.875rem;
   font-weight: 600;
   transition: color var(--interaction);
 }
-nav a:hover,
-nav a:focus-visible {
+nav > a:hover,
+nav > a:focus-visible {
   color: var(--accent);
 }
 .header-actions .text-link {
@@ -69,7 +69,7 @@ nav a:focus-visible {
   nav.is-open {
     display: flex;
   }
-  nav a {
+  nav > a {
     padding-block: 11px;
   }
   .desktop-account {

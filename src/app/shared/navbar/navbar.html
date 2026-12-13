@@ -10,10 +10,8 @@
         <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
       }
       <div class="mobile-account">
-        <button class="button button--outline" type="button" (click)="openAccount('Login')">
-          Login
-        </button>
-        <button class="button" type="button" (click)="openAccount('Register')">Register</button>
+        <a class="button button--outline" routerLink="/login">Login</a>
+        <button class="button" type="button" (click)="openRegistration()">Register</button>
       </div>
     </nav>
 
@@ -26,10 +24,8 @@
       >
         <app-icon name="search" />
       </button>
-      <button class="text-link desktop-account" type="button" (click)="openAccount('Login')">
-        Login
-      </button>
-      <button class="button desktop-account" type="button" (click)="openAccount('Register')">
+      <a class="text-link desktop-account" routerLink="/login">Login</a>
+      <button class="button desktop-account" type="button" (click)="openRegistration()">
         Register
       </button>
       <button
