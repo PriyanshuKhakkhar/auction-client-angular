@@ -1,1 +1,255 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --surface: #f3f6f2;
+  --cream: #f7f4eb;
+  --ink: #172b25;
+  --brand-ink: #1f2329;
+  --primary: #205942;
+  --primary-hover: #143f2e;
+  --accent: #1e604b;
+  --forest: #173d32;
+  --on-forest-muted: #d6e6dd;
+  --muted: #536760;
+  --border: #dce6df;
+  --control-border: #82958b;
+  --shadow: 0 2px 6px rgb(23 43 37 / 0.06), 0 8px 24px rgb(23 43 37 / 0.05);
+  --shadow-hover: 0 3px 8px rgb(23 43 37 / 0.08), 0 10px 28px rgb(23 43 37 / 0.09);
+  --gutter: clamp(20px, 5vw, 76px);
+  --content-width: 1280px;
+  --radius: 12px;
+  --control-radius: 8px;
+  --interaction: 180ms ease;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-synthesis: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  width: fit-content;
+  color: var(--brand-ink);
+  line-height: 1;
+}
+
+.wordmark__logo {
+  width: 42px;
+  height: auto;
+}
+
+.wordmark__name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--primary);
+  box-shadow: 0 2px 4px rgb(23 43 37 / 0.12);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 680;
+  transition:
+    background-color var(--interaction),
+    border-color var(--interaction),
+    box-shadow var(--interaction),
+    color var(--interaction);
+}
+
+.button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 10px rgb(23 43 37 / 0.15);
+}
+.button--outline {
+  background: transparent;
+  border-color: var(--control-border);
+  box-shadow: none;
+  color: var(--primary);
+}
+.button--outline:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.button--light {
+  color: var(--primary);
+  background: var(--white);
+}
+.button--light:focus-visible {
+  outline-color: var(--white);
+}
+.button--light:hover {
+  background: var(--cream);
+}
+
+.text-link,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition:
+    background-color var(--interaction),
+    color var(--interaction);
+}
+
+.text-link:hover,
+.icon-button:hover {
+  color: var(--accent);
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border-radius: var(--control-radius);
+}
+
+.icon-button:hover {
+  background: var(--surface);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.71rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+
+.section {
+  padding-block: clamp(46px, 6vw, 84px);
+}
+.section--tinted {
+  background: var(--surface);
+}
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 11px 20px;
+  margin-bottom: clamp(22px, 3vw, 32px);
+}
+.section-heading p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.section-heading .text-link {
+  min-height: 32px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+@media (max-width: 790px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

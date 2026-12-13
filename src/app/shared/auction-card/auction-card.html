@@ -1,0 +1,55 @@
+@let item = entry();
+<article class="card">
+  <div class="card-image">
+    <img
+      [src]="'images/' + item.image + '.webp'"
+      alt=""
+      width="508"
+      height="508"
+      loading="lazy"
+      decoding="async"
+    />
+    @if (status(); as label) {
+      <span class="badge" [class.badge--live]="label === 'Live'">
+        @if (label === 'Live') {
+          <span aria-hidden="true" class="live-dot"></span>
+        }
+        {{ label }}
+      </span>
+    } @else if (item.kind === 'lot') {
+      <span class="badge">Lot {{ item.number }}</span>
+    }
+  </div>
+  <div class="card-content">
+    <p class="eyebrow">{{ item.category }}</p>
+    <h3>
+      <button class="card-link" type="button" (click)="select.emit(item)">{{ item.title }}</button>
+    </h3>
+    @if (item.kind === 'auction') {
+      <p class="card-meta">
+        {{ item.location }} <span aria-hidden="true">·</span> {{ item.lotCount }} lots
+      </p>
+      <div class="card-bottom">
+        @if (remaining(); as time) {
+          <span class="countdown" role="timer"><app-icon name="clock" /> Ends in {{ time }}</span>
+        } @else if (status() === 'Upcoming') {
+          <span><app-icon name="calendar" /> Opens {{ item.opensAt | date: 'MMM d' }}</span>
+        } @else if (status() === 'Live') {
+          <span><app-icon name="calendar" /> Closes {{ item.closesAt | date: 'MMM d' }}</span>
+        } @else {
+          <span><app-icon name="calendar" /> Closed {{ item.closesAt | date: 'MMM d' }}</span>
+        }
+        <app-icon name="arrow" />
+      </div>
+    } @else {
+      <p class="card-meta">{{ auctionTitle() || 'Estimate ' + item.estimate }}</p>
+      <div class="card-bottom">
+        <span class="bid"
+          ><span>Current bid</span>
+          <strong>{{ item.bid | currency: 'USD' : 'symbol' : '1.0-0' }}</strong></span
+        >
+        <app-icon name="arrow" />
+      </div>
+    }
+  </div>
+</article>

@@ -1,0 +1,331 @@
+<a class="button skip-link" href="#main-content">Skip to content</a>
+<div id="home">
+  <app-navbar (search)="showCatalog()" (account)="showAccount($event)" />
+</div>
+
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-label">Online auctions</p>
+      <h1 id="hero-title">Discover.<br />Bid. Collect.</h1>
+      <p class="hero-intro">
+        Explore curated auctions and bid online on vehicles, machinery, jewellery, art and
+        collectibles.
+      </p>
+      <div class="hero-actions">
+        <a href="#auctions" class="button">Explore Auctions <app-icon name="arrow" /></a>
+        <button class="button button--outline" type="button" (click)="showAccount('Register')">
+          Register to Bid
+        </button>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <img
+        src="images/porcelain.webp"
+        alt="A lidded blue and white porcelain jar with painted peonies on a stone plinth"
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+      <figcaption>
+        <button class="hero-caption" type="button" (click)="showEntry(heroAuction)">
+          <span
+            ><span class="hero-caption-label">Featured sale</span
+            ><strong>{{ heroAuction.title }}</strong></span
+          >
+          <app-icon name="diagonal" />
+        </button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="values">
+    <div class="container values-inner">
+      <div><app-icon name="shield" /><span>Specialist-curated sales</span></div>
+      <div><app-icon name="gavel" /><span>Live online bidding</span></div>
+      <div><app-icon name="globe" /><span>Auctions around the world</span></div>
+    </div>
+  </div>
+
+  <section class="section container" id="auctions" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="featured-title" class="section-title">Featured Auctions</h2>
+        <p>Explore the sales our specialists are watching.</p>
+      </div>
+      <button class="text-link" type="button" (click)="showAuctions('All auctions')">
+        View all auctions <app-icon name="arrow" />
+      </button>
+    </div>
+    <div class="card-grid">
+      @for (auction of featured; track auction.id) {
+        <app-auction-card [entry]="auction" [now]="now()" (select)="showEntry($event)" />
+      }
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="live" aria-labelledby="live-title">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2 id="live-title" class="section-title">Live Auctions</h2>
+          <p>Bidding is open on these sales.</p>
+        </div>
+        <button class="text-link" type="button" (click)="showAuctions('Live auctions', live())">
+          Browse live auctions <app-icon name="arrow" />
+        </button>
+      </div>
+      <div class="card-grid">
+        @for (auction of live().slice(0, 3); track auction.id) {
+          <app-auction-card
+            [entry]="auction"
+            [now]="now()"
+            [showCountdown]="true"
+            (select)="showEntry($event)"
+          />
+        } @empty {
+          <p>
+            No sales are open right now.
+            <a class="text-link" href="#upcoming"
+              >Browse upcoming auctions <app-icon name="arrow"
+            /></a>
+          </p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="categories" aria-labelledby="category-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="category-title" class="section-title">Browse by Category</h2>
+        <p>Find the objects you love.</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      @for (category of categories; track category.title) {
+        <button class="category" type="button" (click)="showCategory(category.title)">
+          <span class="category-image"
+            ><img
+              [src]="'images/' + category.image + '.webp'"
+              alt=""
+              width="508"
+              height="508"
+              loading="lazy"
+              decoding="async"
+          /></span>
+          <span class="category-name">{{ category.title }} <app-icon name="chevron" /></span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="upcoming" aria-labelledby="upcoming-title">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2 id="upcoming-title" class="section-title">Upcoming Auctions</h2>
+          <p>Preview upcoming catalogs and plan your next bid.</p>
+        </div>
+        <button
+          class="text-link"
+          type="button"
+          (click)="showAuctions('Auction calendar', upcoming())"
+        >
+          View auction calendar <app-icon name="arrow" />
+        </button>
+      </div>
+      <div class="card-grid">
+        @for (auction of upcoming(); track auction.id) {
+          <app-auction-card [entry]="auction" [now]="now()" (select)="showEntry($event)" />
+        } @empty {
+          <p>No upcoming auctions are scheduled.</p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="lots" aria-labelledby="lots-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="lots-title" class="section-title">Featured Lots</h2>
+        <p>Individual pieces worth a closer look.</p>
+      </div>
+      <button class="text-link" type="button" (click)="showAuctions('Featured lots', lots)">
+        Browse lots <app-icon name="arrow" />
+      </button>
+    </div>
+    <div class="card-grid">
+      @for (lot of lots; track lot.id) {
+        <app-auction-card
+          [entry]="lot"
+          [now]="now()"
+          [auctionTitle]="auctionFor(lot.auctionId)?.title"
+          (select)="showEntry($event)"
+        />
+      }
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="how-it-works" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2 id="guide-title" class="section-title">How It Works</h2>
+          <p>From browsing to bringing home your first lot.</p>
+        </div>
+      </div>
+      <ol class="guide-grid">
+        @for (step of guide; track step.title) {
+          <li>
+            <div class="guide-icon"><app-icon [name]="step.icon" /></div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section container" id="sell" aria-labelledby="sell-title">
+    <div class="sell-banner">
+      <div class="sell-copy">
+        <p class="eyebrow">Sell with us</p>
+        <h2 id="sell-title" class="section-title">Find your piece a new home.</h2>
+        <p>
+          From a single object to a collection, our specialists can guide you through the
+          consignment process.
+        </p>
+        <button class="button button--light" type="button" (click)="showConsignment()">
+          Explore Consignment <app-icon name="arrow" />
+        </button>
+      </div>
+      <img
+        src="images/consignment.webp"
+        alt="A framed landscape and a ceramic vessel in a private viewing room"
+        width="624"
+        height="624"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </section>
+</main>
+
+<app-footer (register)="showAccount('Register')" />
+
+<dialog
+  #catalogDialog
+  aria-labelledby="dialog-title"
+  (keydown.escape)="$event.preventDefault(); catalogDialog.close()"
+  (close)="clearDialog()"
+>
+  <div class="dialog-header">
+    <h2 id="dialog-title" tabindex="-1">{{ dialogTitle() }}</h2>
+    <button
+      class="icon-button"
+      type="button"
+      aria-label="Close dialog"
+      (click)="catalogDialog.close()"
+    >
+      <app-icon name="close" />
+    </button>
+  </div>
+  @if (overlay(); as view) {
+    @switch (view.kind) {
+      @case ('catalog') {
+        @if (view.search) {
+          <label class="search-field">
+            <app-icon name="search" />
+            <input
+              type="search"
+              aria-label="Search by title or category"
+              placeholder="Search by title or category"
+              [value]="query()"
+              data-dialog-focus
+              (input)="query.set($any($event.target).value)"
+            />
+          </label>
+        }
+        <div class="result-list">
+          @for (entry of results(); track entry.id) {
+            <button class="result" type="button" (click)="showEntry(entry)">
+              <img [src]="'images/' + entry.image + '.webp'" alt="" width="64" height="64" />
+              <span
+                ><strong>{{ entry.title }}</strong
+                ><small
+                  >{{ entry.category }} · {{ entry.kind === 'lot' ? 'Lot' : 'Auction' }}</small
+                ></span
+              >
+              <app-icon name="chevron" />
+            </button>
+          } @empty {
+            <p role="status">No matching catalog entries.</p>
+          }
+        </div>
+      }
+      @case ('detail') {
+        @let entry = view.entry;
+        @if (hasCatalog()) {
+          <button type="button" class="text-link back-link" (click)="backToResults()">
+            ← Back to results
+          </button>
+        }
+        <img
+          class="detail-image"
+          [src]="'images/' + entry.image + '.webp'"
+          alt=""
+          width="508"
+          height="508"
+        />
+        <div class="detail-copy">
+          <p class="eyebrow">{{ entry.category }}</p>
+          <p>{{ entry.description }}</p>
+          @if (entry.kind === 'auction') {
+            <p class="metadata">
+              {{ status(entry, now()) }} · {{ entry.location }} · {{ entry.lotCount }} lots
+            </p>
+            <p class="metadata">
+              {{ entry.opensAt | date: 'mediumDate' }} – {{ entry.closesAt | date: 'mediumDate' }}
+            </p>
+            @for (lot of relatedLots(entry); track lot.id) {
+              <button class="text-link" type="button" (click)="showEntry(lot)">
+                Featured lot · {{ lot.title }} <app-icon name="chevron" />
+              </button>
+            }
+          } @else {
+            <p class="metadata">Lot {{ entry.number }} · Estimate {{ entry.estimate }}</p>
+            <p>
+              <strong>Current bid {{ entry.bid | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            </p>
+            @if (auctionFor(entry.auctionId); as auction) {
+              <button class="text-link" type="button" (click)="showEntry(auction)">
+                {{ auction.title }} <app-icon name="chevron" />
+              </button>
+            }
+          }
+        </div>
+      }
+      @case ('account') {
+        <p class="dialog-description">
+          Accounts and bidding are coming soon. You can preview the auction catalogs in the
+          meantime.
+        </p>
+        <button class="button" type="button" (click)="showCatalog()">
+          Browse the catalog <app-icon name="arrow" />
+        </button>
+      }
+      @case ('consign') {
+        <div class="dialog-description">
+          <p>When preparing a piece for consignment, gather:</p>
+          <ul>
+            <li>Clear photographs of the piece and any signatures or maker’s marks</li>
+            <li>Dimensions, materials, and notes on condition</li>
+            <li>Any receipts, certificates, or other records of ownership</li>
+          </ul>
+          <p>Online consignment inquiries will open when the marketplace launches.</p>
+        </div>
+      }
+    }
+  }
+</dialog>

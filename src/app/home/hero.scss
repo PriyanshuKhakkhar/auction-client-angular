@@ -1,0 +1,121 @@
+.hero {
+  --hero-inset: max(var(--gutter), calc((100vw - var(--content-width)) / 2));
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: clamp(420px, 36vw, 540px);
+  background: var(--cream);
+}
+.hero-copy {
+  align-self: center;
+  min-width: 0;
+  padding: 44px clamp(18px, 3vw, 44px) 48px 0;
+  margin-left: var(--hero-inset);
+}
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+h1 {
+  margin-block: 16px 18px;
+  font-size: clamp(3.125rem, 5.8vw, 5.75rem);
+  font-weight: 750;
+  line-height: 1.01;
+  letter-spacing: -0.065em;
+}
+.hero-intro {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.45vw, 1.125rem);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.hero-actions .button {
+  min-height: 48px;
+}
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+}
+.hero-visual img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 52%;
+}
+.hero-visual figcaption {
+  position: absolute;
+  right: clamp(14px, 2.5vw, 38px);
+  bottom: clamp(14px, 2.5vw, 34px);
+  left: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+.hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 15px 12px 16px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: var(--forest);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  text-align: left;
+  transition: background-color var(--interaction);
+}
+.hero-caption:hover {
+  background: var(--primary);
+}
+.hero-caption:focus-visible {
+  outline-color: var(--white);
+}
+.hero-caption strong {
+  display: block;
+  font-size: 0.91rem;
+}
+.hero-caption-label {
+  display: block;
+  color: var(--on-forest-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    margin-inline: var(--gutter);
+    padding: 36px 0 34px;
+  }
+  .hero-visual {
+    width: 100%;
+    aspect-ratio: 1.65;
+    min-height: 220px;
+  }
+}
+@media (max-width: 520px) {
+  h1 {
+    font-size: clamp(2.625rem, 11vw, 3.5rem);
+  }
+  .hero-visual img {
+    object-position: 68% 50%;
+  }
+}

@@ -1,0 +1,48 @@
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <div class="container header-inner">
+    <a class="wordmark" href="#home" aria-label="Priyanshu home" (click)="menuOpen.set(false)">
+      <img class="wordmark__logo" src="images/logo.png" alt="" width="48" height="48" />
+      <span class="wordmark__name">Priyanshu</span>
+    </a>
+
+    <nav aria-label="Main navigation" id="site-navigation" [class.is-open]="menuOpen()">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+      <div class="mobile-account">
+        <button class="button button--outline" type="button" (click)="openAccount('Login')">
+          Login
+        </button>
+        <button class="button" type="button" (click)="openAccount('Register')">Register</button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="icon-button"
+        type="button"
+        aria-label="Search auctions"
+        (click)="search.emit()"
+      >
+        <app-icon name="search" />
+      </button>
+      <button class="text-link desktop-account" type="button" (click)="openAccount('Login')">
+        Login
+      </button>
+      <button class="button desktop-account" type="button" (click)="openAccount('Register')">
+        Register
+      </button>
+      <button
+        #menuToggle
+        class="icon-button menu-toggle"
+        type="button"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        aria-controls="site-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.update((open) => !open)"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
